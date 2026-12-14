@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -80,7 +80,7 @@
                     <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Saldo Disponible</span>
                     <span id="percent-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0% usado</span>
                 </div>
-                
+
                 <!-- Monto disponible grande -->
                 <div id="balance-display" class="text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
                     $0.00
@@ -156,7 +156,7 @@
             <div id="view-summary" class="hidden space-y-4 pb-4">
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
                     <h2 class="text-sm font-bold text-slate-800 mb-4">Distribución de Gastos</h2>
-                    
+
                     <!-- Gráfico Donut SVG -->
                     <div id="chart-container" class="flex flex-col items-center justify-center my-2">
                         <!-- Renderizado dinámicamente -->
@@ -165,7 +165,10 @@
 
                 <!-- Detalle por categoría -->
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                    <h3 class="text-sm font-bold text-slate-800 mb-3">Desglose por Categoría</h3>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold text-slate-800">Desglose por Categoría</h3>
+                        <span class="text-[11px] text-slate-400">Toca para ver detalle</span>
+                    </div>
                     <div id="category-breakdown-list" class="space-y-3.5">
                         <!-- Renderizado dinámicamente -->
                     </div>
@@ -173,7 +176,10 @@
 
                 <!-- Detalle de ingresos adicionales -->
                 <div id="income-summary-card" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                    <h3 class="text-sm font-bold text-slate-800 mb-3">Ingresos Registrados</h3>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold text-slate-800">Ingresos Registrados</h3>
+                        <span class="text-[11px] text-slate-400">Toca para ver detalle</span>
+                    </div>
                     <div id="income-breakdown-list" class="space-y-3">
                         <!-- Renderizado dinámicamente -->
                     </div>
@@ -224,7 +230,7 @@
         </main>
 
         <!-- ================= BOTÓN FLOTANTE AGREGAR GASTO (+) ================= -->
-        <button onclick="openExpenseModal()" aria-label="Agregar gasto" class="fixed bottom-20 right-5 sm:right-[calc(50%-200px)] z-30 w-14 h-14 bg-indigo-600 hover:bg-indigo-700 active:scale-90 text-white rounded-full shadow-lg shadow-indigo-500/40 flex items-center justify-center transition">
+        <button onclick="openExpenseModal()" aria-label="Agregar movimiento" class="fixed bottom-20 right-5 sm:right-[calc(50%-200px)] z-30 w-14 h-14 bg-indigo-600 hover:bg-indigo-700 active:scale-90 text-white rounded-full shadow-lg shadow-indigo-500/40 flex items-center justify-center transition">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
         </button>
 
@@ -247,7 +253,7 @@
     </div>
 
     <!-- ================= MODAL: AGREGAR / EDITAR MOVIMIENTO ================= -->
-    <div id="expense-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs">
+    <div id="expense-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-sm">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
                 <h3 id="expense-modal-title" class="text-lg font-bold text-slate-900">Nuevo Movimiento</h3>
@@ -260,7 +266,7 @@
 
                 <!-- Selector de Tipo: Gasto vs Ingreso -->
                 <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-2xl">
-                    <button type="button" id="type-btn-expense" onclick="setMovementType('expense')" class="py-2.5 rounded-xl text-xs font-bold transition bg-white text-rose-600 shadow-xs">
+                    <button type="button" id="type-btn-expense" onclick="setMovementType('expense')" class="py-2.5 rounded-xl text-xs font-bold transition bg-white text-rose-600 shadow-sm">
                         💸 Gasto
                     </button>
                     <button type="button" id="type-btn-income" onclick="setMovementType('income')" class="py-2.5 rounded-xl text-xs font-bold transition text-slate-500 hover:text-slate-700">
@@ -306,7 +312,7 @@
                     <button type="button" onclick="closeExpenseModal()" class="flex-1 py-3.5 rounded-xl font-semibold text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
                         Cancelar
                     </button>
-                    <button id="save-movement-btn" type="submit" class="flex-2 w-full py-3.5 rounded-xl font-bold text-sm text-white bg-indigo-600 hover:bg-indigo-700 active:scale-98 shadow-md shadow-indigo-500/25 transition">
+                    <button id="save-movement-btn" type="submit" class="flex-1 py-3.5 rounded-xl font-bold text-sm text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 shadow-md shadow-indigo-500/25 transition">
                         Guardar Gasto
                     </button>
                 </div>
@@ -315,14 +321,14 @@
     </div>
 
     <!-- ================= MODAL: IMPORTE INICIAL ================= -->
-    <div id="initial-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs">
+    <div id="initial-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-sm">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-slide-up">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-bold text-slate-900">Importe Inicial</h3>
                 <button onclick="closeInitialAmountModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">✕</button>
             </div>
             <p class="text-xs text-slate-500 mb-4">Ingresa el dinero disponible o presupuesto con el que inicias este periodo. Todos tus gastos se irán descontando de esta cantidad.</p>
-            
+
             <form onsubmit="saveInitialAmount(event)" class="space-y-4">
                 <div class="relative">
                     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-2xl font-bold text-slate-400">$</span>
@@ -342,7 +348,7 @@
     </div>
 
     <!-- ================= MODAL DE CONFIRMACIÓN PERSONALIZADO ================= -->
-    <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
         <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl animate-fade-in text-center">
             <div id="confirm-icon" class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-3">⚠️</div>
             <h3 id="confirm-title" class="text-base font-bold text-slate-900 mb-1">¿Estás seguro?</h3>
@@ -401,26 +407,19 @@
         let selectedMovementType = 'expense';
         let selectedModalCategory = 'despensa';
         let pendingConfirmAction = null;
+        let expandedSummaryKeys = new Set();
 
         /**
-         * Obtiene el objeto de categoría según el tipo de movimiento
+         * Inicialización de la app al cargar el DOM
          */
-        function getCategoryById(id, type = 'expense') {
-            const list = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
-            return list.find(c => c.id === id) || list[list.length - 1];
-        }
-
-        /**
-         * Inicializa la aplicación al cargar el documento
-         */
-        window.addEventListener('DOMContentLoaded', () => {
-            setCurrentMonthLabel();
+        document.addEventListener('DOMContentLoaded', () => {
             loadData();
+            renderHeaderMonth();
             renderAll();
         });
 
         /**
-         * Carga el estado guardado desde localStorage
+         * Carga los datos guardados en localStorage
          */
         function loadData() {
             try {
@@ -430,9 +429,9 @@
                     appState.initialAmount = Number(parsed.initialAmount) || 0;
                     appState.expenses = Array.isArray(parsed.expenses) ? parsed.expenses : [];
                 }
-            } catch (error) {
-                console.error('Error al cargar datos locales:', error);
-                showToast('No se pudieron cargar los datos guardados');
+            } catch (err) {
+                console.error('Error al cargar datos:', err);
+                appState = { initialAmount: 0, expenses: [] };
             }
         }
 
@@ -442,34 +441,25 @@
         function saveData() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            } catch (error) {
-                console.error('Error al guardar datos:', error);
-                showToast('Error al guardar en el dispositivo');
+            } catch (err) {
+                console.error('Error al guardar datos:', err);
             }
         }
 
         /**
-         * Muestra el mes y año actual en el encabezado
-         */
-        function setCurrentMonthLabel() {
-            const now = new Date();
-            const label = now.toLocaleDateString('es-MX', { month: 'long', year: 'numeric' });
-            document.getElementById('current-month-label').textContent = label.charAt(0).toUpperCase() + label.slice(1);
-        }
-
-        /**
-         * Formatea números a moneda ($1,234.50)
+         * Formatea un número como moneda MXN/USD estándar ($1,234.56)
          */
         function formatCurrency(amount) {
-            return new Intl.NumberFormat('es-MX', {
-                style: 'currency',
-                currency: 'MXN',
-                minimumFractionDigits: 2
-            }).format(amount);
+            const num = Number(amount) || 0;
+            const sign = num < 0 ? '-' : '';
+            return sign + '$' + Math.abs(num).toLocaleString('es-MX', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
         }
 
         /**
-         * Obtiene la fecha de hoy en formato YYYY-MM-DD local
+         * Devuelve la fecha de hoy en formato YYYY-MM-DD (hora local)
          */
         function getTodayDateString() {
             const now = new Date();
@@ -480,17 +470,49 @@
         }
 
         /**
-         * Formatea una fecha YYYY-MM-DD a texto legible (ej. 11 dic)
+         * Formatea una fecha YYYY-MM-DD a formato corto legible (ej. "14 dic")
          */
         function formatDateShort(dateStr) {
             if (!dateStr) return '';
-            const [year, month, day] = dateStr.split('-').map(Number);
-            const date = new Date(year, month - 1, day);
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length !== 3) return dateStr;
+            const date = new Date(parts[0], parts[1] - 1, parts[2]);
             return date.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
         }
 
         /**
-         * Actualiza toda la interfaz
+         * Muestra el mes y año actual en el encabezado
+         */
+        function renderHeaderMonth() {
+            const label = document.getElementById('current-month-label');
+            if (!label) return;
+            const now = new Date();
+            const formatted = now.toLocaleDateString('es-MX', { month: 'long', year: 'numeric' });
+            label.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+        }
+
+        /**
+         * Obtiene el objeto de categoría según el tipo de movimiento
+         */
+        function getCategoryById(id, type = 'expense') {
+            const list = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+            return list.find(c => c.id === id) || list[list.length - 1];
+        }
+
+        /**
+         * Alterna el desplegado de movimientos de una categoría en la vista Resumen
+         */
+        function toggleSummaryDetail(key) {
+            if (expandedSummaryKeys.has(key)) {
+                expandedSummaryKeys.delete(key);
+            } else {
+                expandedSummaryKeys.add(key);
+            }
+            renderSummaryView();
+        }
+
+        /**
+         * Renderiza todos los componentes de la interfaz
          */
         function renderAll() {
             renderBalanceCard();
@@ -502,153 +524,145 @@
         }
 
         /**
-         * Renderiza la tarjeta principal de saldo, importe inicial, ingresos y barra de progreso
+         * Renderiza la tarjeta superior de balance y barra de progreso
          */
         function renderBalanceCard() {
-            const totalSpent = appState.expenses
-                .filter(item => (item.type || 'expense') === 'expense')
-                .reduce((sum, item) => sum + Number(item.amount), 0);
-
             const totalIncomes = appState.expenses
-                .filter(item => item.type === 'income')
-                .reduce((sum, item) => sum + Number(item.amount), 0);
+                .filter(e => e.type === 'income')
+                .reduce((sum, e) => sum + Number(e.amount), 0);
 
-            const totalFunds = appState.initialAmount + totalIncomes;
-            const available = totalFunds - totalSpent;
+            const totalSpent = appState.expenses
+                .filter(e => (e.type || 'expense') === 'expense')
+                .reduce((sum, e) => sum + Number(e.amount), 0);
+
+            const totalAvailableBudget = appState.initialAmount + totalIncomes;
+            const balance = totalAvailableBudget - totalSpent;
 
             const balanceEl = document.getElementById('balance-display');
-            balanceEl.textContent = formatCurrency(available);
-            balanceEl.className = `text-3xl font-extrabold tracking-tight mb-4 ${available < 0 ? 'text-rose-600' : 'text-slate-900'}`;
+            balanceEl.textContent = formatCurrency(balance);
+            balanceEl.className = `text-3xl font-extrabold tracking-tight mb-4 ${balance < 0 ? 'text-rose-600' : 'text-slate-900'}`;
 
             document.getElementById('initial-amount-display').textContent = formatCurrency(appState.initialAmount);
-            document.getElementById('total-income-display').textContent = `+${formatCurrency(totalIncomes)}`;
+            document.getElementById('total-income-display').textContent = totalIncomes > 0 ? `+${formatCurrency(totalIncomes)}` : '$0.00';
             document.getElementById('total-spent-display').textContent = formatCurrency(totalSpent);
 
-            // Mostrar u ocultar banner de ayuda si importe inicial e ingresos son 0
-            const setupBanner = document.getElementById('setup-banner');
-            if (totalFunds <= 0) {
-                setupBanner.classList.remove('hidden');
-            } else {
-                setupBanner.classList.add('hidden');
-            }
-
-            // Calcular porcentaje consumido respecto al total disponible (importe inicial + ingresos)
+            // Cálculo de porcentaje usado
             let percent = 0;
-            if (totalFunds > 0) {
-                percent = Math.round((totalSpent / totalFunds) * 100);
+            if (totalAvailableBudget > 0) {
+                percent = Math.round((totalSpent / totalAvailableBudget) * 100);
             } else if (totalSpent > 0) {
                 percent = 100;
             }
 
-            const clampedWidth = Math.min(percent, 100);
-            const progressBar = document.getElementById('budget-progress-bar');
-            const badge = document.getElementById('percent-badge');
+            const clampedWidth = Math.min(Math.max(percent, 0), 100);
+            const barEl = document.getElementById('budget-progress-bar');
+            const badgeEl = document.getElementById('percent-badge');
 
-            progressBar.style.width = `${clampedWidth}%`;
-            badge.textContent = `${percent}% usado`;
+            barEl.style.width = `${clampedWidth}%`;
+            badgeEl.textContent = `${percent}% usado`;
 
-            // Colores dinámicos según nivel de gasto
-            if (percent >= 90) {
-                progressBar.className = 'bg-rose-500 h-full rounded-full transition-all duration-500';
-                badge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+            if (balance < 0 || percent >= 90) {
+                barEl.className = 'bg-rose-500 h-full rounded-full transition-all duration-500';
+                badgeEl.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
             } else if (percent >= 70) {
-                progressBar.className = 'bg-amber-500 h-full rounded-full transition-all duration-500';
-                badge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
+                barEl.className = 'bg-amber-500 h-full rounded-full transition-all duration-500';
+                badgeEl.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
             } else {
-                progressBar.className = 'bg-emerald-500 h-full rounded-full transition-all duration-500';
-                badge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+                barEl.className = 'bg-emerald-500 h-full rounded-full transition-all duration-500';
+                badgeEl.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+            }
+
+            // Mostrar banner de configuración inicial si aún no tiene importe ni ingresos
+            const setupBanner = document.getElementById('setup-banner');
+            if (appState.initialAmount === 0 && totalIncomes === 0) {
+                setupBanner.classList.remove('hidden');
+            } else {
+                setupBanner.classList.add('hidden');
             }
         }
 
         /**
-         * Renderiza los botones de filtro horizontal por categoría y tipo
+         * Renderiza los chips horizontales de filtro por categoría
          */
         function renderCategoryFilters() {
             const container = document.getElementById('category-filters');
-            let html = `
-                <button onclick="setFilter('all')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${activeFilter === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
-                    Todos
-                </button>
-                <button onclick="setFilter('incomes')" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition ${activeFilter === 'incomes' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50'}">
-                    <span>💰</span>
-                    <span>Ingresos</span>
-                </button>
-            `;
+            const chips = [
+                { id: 'all', label: 'Todos', icon: '' },
+                { id: 'income_all', label: 'Ingresos', icon: '💰' },
+                ...EXPENSE_CATEGORIES.map(c => ({ id: c.id, label: c.name, icon: c.icon }))
+            ];
 
-            EXPENSE_CATEGORIES.forEach(cat => {
-                const isActive = activeFilter === cat.id;
-                html += `
-                    <button onclick="setFilter('${cat.id}')" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition ${isActive ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
-                        <span>${cat.icon}</span>
-                        <span>${cat.name}</span>
+            container.innerHTML = chips.map(chip => {
+                const isActive = activeFilter === chip.id;
+                const activeClasses = isActive
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+                return `
+                    <button onclick="setFilter('${chip.id}')" class="shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition active:scale-95 ${activeClasses}">
+                        ${chip.icon ? `<span>${chip.icon}</span>` : ''}
+                        <span>${chip.label}</span>
                     </button>
                 `;
-            });
-
-            container.innerHTML = html;
+            }).join('');
         }
 
-        function setFilter(catId) {
-            activeFilter = catId;
+        function setFilter(filterId) {
+            activeFilter = filterId;
             renderCategoryFilters();
             renderExpensesList();
         }
 
         /**
-         * Renderiza la lista de movimientos filtrada y ordenada por fecha descendente
+         * Renderiza la lista de movimientos en la pestaña principal
          */
         function renderExpensesList() {
-            const container = document.getElementById('expenses-list');
+            const listEl = document.getElementById('expenses-list');
             const countEl = document.getElementById('expenses-count');
 
             const filtered = appState.expenses
-                .filter(e => {
-                    const type = e.type || 'expense';
+                .filter(item => {
+                    const type = item.type || 'expense';
                     if (activeFilter === 'all') return true;
-                    if (activeFilter === 'incomes') return type === 'income';
-                    return type === 'expense' && e.category === activeFilter;
+                    if (activeFilter === 'income_all') return type === 'income';
+                    return type === 'expense' && item.category === activeFilter;
                 })
-                .sort((a, b) => new Date(b.date) - new Date(a.date) || b.createdAt - a.createdAt);
+                .sort((a, b) => new Date(b.date) - new Date(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
 
             countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'registro' : 'registros'}`;
 
             if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-100 shadow-xs">
-                        <div class="text-4xl mb-2">📝</div>
-                        <p class="text-sm font-semibold text-slate-700 mb-1">Aún no hay movimientos aquí</p>
-                        <p class="text-xs text-slate-400">Presiona el botón <strong>+</strong> para registrar un gasto o un ingreso.</p>
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-100">
+                        <div class="text-3xl mb-2">📝</div>
+                        <p class="text-sm font-semibold text-slate-700 mb-1">Sin movimientos aún</p>
+                        <p class="text-xs text-slate-400">Toca el botón <strong>+</strong> para registrar tu primer gasto o ingreso.</p>
                     </div>
                 `;
                 return;
             }
 
-            container.innerHTML = filtered.map(exp => {
-                const type = exp.type || 'expense';
+            listEl.innerHTML = filtered.map(item => {
+                const type = item.type || 'expense';
                 const isIncome = type === 'income';
-                const cat = getCategoryById(exp.category, type);
-                const title = exp.description ? escapeHtml(exp.description) : cat.name;
+                const cat = getCategoryById(item.category, type);
+                const title = item.description ? escapeHtml(item.description) : cat.name;
+                const amountFormatted = isIncome ? `+${formatCurrency(item.amount)}` : `-${formatCurrency(item.amount)}`;
                 const amountClass = isIncome ? 'text-emerald-600' : 'text-slate-900';
-                const sign = isIncome ? '+' : '-';
 
                 return `
-                    <div class="bg-white rounded-2xl p-3.5 shadow-xs border border-slate-100 flex items-center justify-between gap-3 hover:border-slate-200 transition">
-                        <div onclick="openExpenseModal('${exp.id}')" class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">
+                    <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between gap-3">
+                        <div onclick="openExpenseModal('${item.id}')" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
                             <div class="w-11 h-11 rounded-xl ${cat.bg} flex items-center justify-center text-xl shrink-0">
                                 ${cat.icon}
                             </div>
                             <div class="min-w-0 flex-1">
-                                <p class="text-sm font-semibold text-slate-800 truncate">${title}</p>
-                                <div class="flex items-center gap-1.5 text-xs text-slate-400">
-                                    <span>${cat.name}</span>
-                                    <span>•</span>
-                                    <span>${formatDateShort(exp.date)}</span>
-                                </div>
+                                <p class="text-sm font-bold text-slate-800 truncate">${title}</p>
+                                <p class="text-xs text-slate-400 truncate">${cat.name} · ${formatDateShort(item.date)}</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-sm font-bold ${amountClass}">${sign}${formatCurrency(exp.amount)}</span>
-                            <button onclick="askDeleteExpense('${exp.id}')" aria-label="Eliminar movimiento" class="p-2 text-slate-300 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition">
+                            <span onclick="openExpenseModal('${item.id}')" class="text-sm font-extrabold ${amountClass} cursor-pointer">${amountFormatted}</span>
+                            <button onclick="askDeleteExpense('${item.id}')" aria-label="Eliminar movimiento" class="p-1.5 text-slate-300 hover:text-rose-500 transition rounded-lg hover:bg-rose-50">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                             </button>
                         </div>
@@ -658,7 +672,7 @@
         }
 
         /**
-         * Renderiza la vista de Resumen (Gráfico Donut SVG de gastos + Desglose de ingresos)
+         * Renderiza la pestaña Resumen (Gráfico Donut + Desglose desplegable por categoría + Ingresos)
          */
         function renderSummaryView() {
             const chartContainer = document.getElementById('chart-container');
@@ -668,71 +682,117 @@
 
             const onlyExpenses = appState.expenses.filter(e => (e.type || 'expense') === 'expense');
             const onlyIncomes = appState.expenses.filter(e => e.type === 'income');
+
             const totalSpent = onlyExpenses.reduce((sum, e) => sum + Number(e.amount), 0);
 
             if (totalSpent === 0) {
-                chartContainer.innerHTML = `<p class="text-xs text-slate-400 py-6">Registra gastos para ver tu gráfica de distribución.</p>`;
-                breakdownList.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">Sin gastos para mostrar.</p>`;
+                chartContainer.innerHTML = `
+                    <div class="py-8 text-center">
+                        <div class="text-3xl mb-2">📊</div>
+                        <p class="text-xs text-slate-400">Registra gastos para ver tu gráfica de distribución.</p>
+                    </div>
+                `;
+                breakdownList.innerHTML = `
+                    <p class="text-xs text-slate-400 text-center py-4">Aún no hay gastos registrados.</p>
+                `;
             } else {
-                // Agrupar gastos por categoría
                 const totalsByCat = {};
                 onlyExpenses.forEach(e => {
                     totalsByCat[e.category] = (totalsByCat[e.category] || 0) + Number(e.amount);
                 });
 
                 const sortedCats = EXPENSE_CATEGORIES
-                    .map(cat => ({
-                        ...cat,
-                        total: totalsByCat[cat.id] || 0,
-                        percent: ((totalsByCat[cat.id] || 0) / totalSpent) * 100
-                    }))
+                    .map(cat => {
+                        const total = totalsByCat[cat.id] || 0;
+                        const percent = (total / totalSpent) * 100;
+                        return { ...cat, total, percent };
+                    })
                     .filter(c => c.total > 0)
                     .sort((a, b) => b.total - a.total);
 
-                // Generar segmentos del Donut SVG
+                // Construir gráfico Donut SVG
                 const radius = 64;
                 const circumference = 2 * Math.PI * radius;
-                let cumulativePercent = 0;
+                let cumulativeLength = 0;
 
-                const circlesHtml = sortedCats.map(cat => {
-                    const strokeDasharray = `${(cat.percent / 100) * circumference} ${circumference}`;
-                    const strokeDashoffset = -((cumulativePercent / 100) * circumference);
-                    cumulativePercent += cat.percent;
-
-                    return `<circle cx="80" cy="80" r="${radius}" fill="transparent" stroke="${cat.color}" stroke-width="20" stroke-dasharray="${strokeDasharray}" stroke-dashoffset="${strokeDashoffset}" class="transition-all duration-500" />`;
+                const segmentsSvg = sortedCats.map(cat => {
+                    const segmentLength = (cat.percent / 100) * circumference;
+                    const dashOffset = -cumulativeLength;
+                    cumulativeLength += segmentLength;
+                    return `
+                        <circle
+                            cx="80" cy="80" r="${radius}"
+                            fill="transparent"
+                            stroke="${cat.color}"
+                            stroke-width="20"
+                            stroke-dasharray="${segmentLength} ${circumference}"
+                            stroke-dashoffset="${dashOffset}"
+                        ></circle>
+                    `;
                 }).join('');
 
                 chartContainer.innerHTML = `
                     <div class="relative w-44 h-44 flex items-center justify-center">
                         <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90">
-                            <circle cx="80" cy="80" r="${radius}" fill="transparent" stroke="#f1f5f9" stroke-width="20" />
-                            ${circlesHtml}
+                            <circle cx="80" cy="80" r="${radius}" fill="transparent" stroke="#f1f5f9" stroke-width="20"></circle>
+                            ${segmentsSvg}
                         </svg>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
-                            <span class="text-[10px] font-semibold uppercase text-slate-400">Gastado</span>
-                            <span class="text-sm font-extrabold text-slate-800">${formatCurrency(totalSpent)}</span>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Gastado</span>
+                            <span class="text-base font-extrabold text-slate-900 leading-tight mt-0.5">${formatCurrency(totalSpent)}</span>
                         </div>
                     </div>
                 `;
 
-                // Renderizar barras detalladas
-                breakdownList.innerHTML = sortedCats.map(cat => `
-                    <div>
-                        <div class="flex items-center justify-between text-xs mb-1.5">
-                            <div class="flex items-center gap-2 font-semibold text-slate-700">
-                                <span>${cat.icon}</span>
-                                <span>${cat.name}</span>
-                            </div>
-                            <div class="text-right">
-                                <span class="font-bold text-slate-900">${formatCurrency(cat.total)}</span>
-                                <span class="text-slate-400 ml-1">(${Math.round(cat.percent)}%)</span>
-                            </div>
+                // Renderizar barras detalladas desplegables por categoría
+                breakdownList.innerHTML = sortedCats.map(cat => {
+                    const key = `expense_${cat.id}`;
+                    const isExpanded = expandedSummaryKeys.has(key);
+                    const catItems = onlyExpenses
+                        .filter(e => e.category === cat.id)
+                        .sort((a, b) => new Date(b.date) - new Date(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
+
+                    const itemsHtml = isExpanded ? `
+                        <div class="mt-2.5 bg-slate-50 rounded-xl p-2.5 border border-slate-100 space-y-1.5 animate-fade-in">
+                            ${catItems.map(item => `
+                                <div onclick="openExpenseModal('${item.id}')" class="flex items-center justify-between gap-2 py-1.5 px-2 rounded-lg hover:bg-white active:bg-white cursor-pointer transition">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-semibold text-slate-700 truncate">${item.description ? escapeHtml(item.description) : cat.name}</p>
+                                        <p class="text-[11px] text-slate-400">${formatDateShort(item.date)}</p>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-800 shrink-0">${formatCurrency(item.amount)}</span>
+                                </div>
+                            `).join('')}
                         </div>
-                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                            <div class="h-full rounded-full transition-all duration-500" style="width: ${cat.percent}%; background-color: ${cat.color};"></div>
+                    ` : '';
+
+                    return `
+                        <div class="rounded-xl transition">
+                            <button type="button" onclick="toggleSummaryDetail('${key}')" class="w-full text-left group focus:outline-none">
+                                <div class="flex items-center justify-between text-xs mb-1.5">
+                                    <div class="flex items-center gap-2 font-semibold text-slate-700">
+                                        <span>${cat.icon}</span>
+                                        <span>${cat.name}</span>
+                                        <span class="text-[10px] font-medium text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded-md">${catItems.length}</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 text-right">
+                                        <div>
+                                            <span class="font-bold text-slate-900">${formatCurrency(cat.total)}</span>
+                                            <span class="text-slate-400 ml-1">(${Math.round(cat.percent)}%)</span>
+                                        </div>
+                                        <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-indigo-600' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full transition-all duration-500" style="width: ${cat.percent}%; background-color: ${cat.color};"></div>
+                                </div>
+                            </button>
+                            ${itemsHtml}
                         </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             }
 
             // Renderizar tarjeta de ingresos adicionales si existen
@@ -749,15 +809,46 @@
                     .filter(c => c.total > 0)
                     .sort((a, b) => b.total - a.total);
 
-                incomeList.innerHTML = sortedIncomes.map(cat => `
-                    <div class="flex items-center justify-between text-xs py-1">
-                        <div class="flex items-center gap-2 font-semibold text-slate-700">
-                            <span>${cat.icon}</span>
-                            <span>${cat.name}</span>
+                incomeList.innerHTML = sortedIncomes.map(cat => {
+                    const key = `income_${cat.id}`;
+                    const isExpanded = expandedSummaryKeys.has(key);
+                    const catItems = onlyIncomes
+                        .filter(e => e.category === cat.id)
+                        .sort((a, b) => new Date(b.date) - new Date(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
+
+                    const itemsHtml = isExpanded ? `
+                        <div class="mt-2 bg-emerald-50/60 rounded-xl p-2.5 border border-emerald-100 space-y-1.5 animate-fade-in">
+                            ${catItems.map(item => `
+                                <div onclick="openExpenseModal('${item.id}')" class="flex items-center justify-between gap-2 py-1.5 px-2 rounded-lg hover:bg-white active:bg-white cursor-pointer transition">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-semibold text-slate-700 truncate">${item.description ? escapeHtml(item.description) : cat.name}</p>
+                                        <p class="text-[11px] text-slate-400">${formatDateShort(item.date)}</p>
+                                    </div>
+                                    <span class="text-xs font-bold text-emerald-600 shrink-0">+${formatCurrency(item.amount)}</span>
+                                </div>
+                            `).join('')}
                         </div>
-                        <span class="font-bold text-emerald-600">+${formatCurrency(cat.total)}</span>
-                    </div>
-                `).join('');
+                    ` : '';
+
+                    return `
+                        <div>
+                            <button type="button" onclick="toggleSummaryDetail('${key}')" class="w-full flex items-center justify-between text-xs py-1 focus:outline-none">
+                                <div class="flex items-center gap-2 font-semibold text-slate-700">
+                                    <span>${cat.icon}</span>
+                                    <span>${cat.name}</span>
+                                    <span class="text-[10px] font-medium text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded-md">${catItems.length}</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-bold text-emerald-600">+${formatCurrency(cat.total)}</span>
+                                    <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-emerald-600' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+                            </button>
+                            ${itemsHtml}
+                        </div>
+                    `;
+                }).join('');
             } else {
                 incomeCard.classList.add('hidden');
             }
@@ -806,24 +897,24 @@
             const saveBtn = document.getElementById('save-movement-btn');
 
             if (isIncome) {
-                incBtn.className = 'py-2.5 rounded-xl text-xs font-bold transition bg-white text-emerald-600 shadow-xs';
+                incBtn.className = 'py-2.5 rounded-xl text-xs font-bold transition bg-white text-emerald-600 shadow-sm';
                 expBtn.className = 'py-2.5 rounded-xl text-xs font-bold transition text-slate-500 hover:text-slate-700';
                 amountLabel.textContent = 'Monto del ingreso';
                 catLabel.textContent = 'Concepto de ingreso';
                 descInput.placeholder = 'Ej. Comisión de ventas, bono mensual...';
                 saveBtn.textContent = 'Guardar Ingreso';
-                saveBtn.className = 'flex-2 w-full py-3.5 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 active:scale-98 shadow-md shadow-emerald-500/25 transition';
+                saveBtn.className = 'flex-1 py-3.5 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 shadow-md shadow-emerald-500/25 transition';
                 if (!keepCategory || !INCOME_CATEGORIES.some(c => c.id === selectedModalCategory)) {
                     selectedModalCategory = 'comisiones';
                 }
             } else {
-                expBtn.className = 'py-2.5 rounded-xl text-xs font-bold transition bg-white text-rose-600 shadow-xs';
+                expBtn.className = 'py-2.5 rounded-xl text-xs font-bold transition bg-white text-rose-600 shadow-sm';
                 incBtn.className = 'py-2.5 rounded-xl text-xs font-bold transition text-slate-500 hover:text-slate-700';
                 amountLabel.textContent = 'Monto del gasto';
                 catLabel.textContent = 'Categoría de gasto';
                 descInput.placeholder = 'Ej. Despensa semanal, retiro ATM, comida...';
                 saveBtn.textContent = 'Guardar Gasto';
-                saveBtn.className = 'flex-2 w-full py-3.5 rounded-xl font-bold text-sm text-white bg-indigo-600 hover:bg-indigo-700 active:scale-98 shadow-md shadow-indigo-500/25 transition';
+                saveBtn.className = 'flex-1 py-3.5 rounded-xl font-bold text-sm text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 shadow-md shadow-indigo-500/25 transition';
                 if (!keepCategory || !EXPENSE_CATEGORIES.some(c => c.id === selectedModalCategory)) {
                     selectedModalCategory = 'despensa';
                 }
@@ -843,7 +934,7 @@
             grid.innerHTML = list.map(cat => {
                 const isSelected = selectedModalCategory === cat.id;
                 return `
-                    <button type="button" onclick="selectModalCategory('${cat.id}')" 
+                    <button type="button" onclick="selectModalCategory('${cat.id}')"
                         class="flex flex-col items-center justify-center p-2.5 rounded-xl border text-center transition active:scale-95 ${isSelected ? activeRing : 'border-slate-200 bg-white hover:bg-slate-50'}">
                         <span class="text-xl mb-0.5">${cat.icon}</span>
                         <span class="text-[11px] font-semibold leading-tight ${isSelected ? activeText : 'text-slate-600'}">${cat.name}</span>
@@ -910,14 +1001,12 @@
             }
 
             if (id) {
-                // Actualizar movimiento existente
                 const idx = appState.expenses.findIndex(e => e.id === id);
                 if (idx !== -1) {
                     appState.expenses[idx] = { ...appState.expenses[idx], type, amount, category, description, date };
                 }
                 showToast(type === 'income' ? 'Ingreso actualizado' : 'Gasto actualizado');
             } else {
-                // Nuevo movimiento
                 appState.expenses.push({
                     id: 'mov_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                     type,
